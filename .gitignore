@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src/admin/
+.local-*
+
+# Local settings and unused legacy dependency archives
+.env
+.env.*
+!.env.*.example
+vendor/
+.DS_Store

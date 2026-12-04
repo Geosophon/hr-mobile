@@ -1,0 +1,6 @@
+<script setup lang="ts">
+import {reactive,ref} from 'vue'
+import {useBusinessState} from '../logic/views/settings/categories/index.state.js'
+import List from '../ui/List.vue';import Form from '../ui/Form.vue';import Dialog from '../ui/Dialog.vue';import TreePicker from '../features/TreePicker.vue'
+const vm:any=reactive(useBusinessState()),tree=ref(false)
+</script><template><List v-model:condition="vm.condition" :rows="vm.listRows" :columns="vm.data.columns" :filters="vm.conditionFC" :page="vm.page" :pagination="vm.pageInfo" :ops="vm.ops" create="increase" :loading="vm.busy" :error="vm.error" @search="vm.query" @reset="vm.reset" @refresh="vm.load(true)" @more="vm.page.page++" @create="vm.edit()" @action="vm.action"><template #summary><van-button class="n-link" icon="cluster-o" aria-label="打开分类目录" @click="tree=true">{{vm.selectedId?'已筛选分类':''}}</van-button></template><TreePicker v-model:show="tree" :trigger="false" label="职位分类目录" :model-value="vm.selectedId" :nodes="vm.categoryTree" @select="vm.selectCategory($event);tree=false"/><Dialog v-model="vm.modal" :title="vm.form.id?'编辑职位分类':'新增职位分类'" :busy="vm.busy"><Form :ref="el=>vm.formRef=el" v-model="vm.form" :config="vm.editorFC" :rules="vm.data.ruleConfig||vm.data.rules" :busy="vm.busy" @submit="vm.save"/></Dialog></List></template>

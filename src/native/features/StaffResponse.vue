@@ -1,0 +1,4 @@
+<script setup lang="ts">
+import {reactive} from 'vue';import {useBusinessState} from '../logic/views/interviewers/InterviewerResponseDialog.state.js';import Dialog from '../ui/Dialog.vue';import Selector from '../ui/Selector.vue'
+const props=defineProps<{open:boolean;type:string;busy?:boolean;profiles?:any[]}>(),emit=defineEmits(['update:open','submit']),vm:any=reactive(useBusinessState(props,emit))
+</script><template><Dialog :model-value="open" :title="type==='recommend'?'推荐其他面试官':'本次无法参加'" :busy="busy" @update:model-value="emit('update:open',$event)"><van-field v-model="vm.reason" label="原因" type="textarea" rows="5"/><Selector v-if="type==='recommend'" v-model="vm.people" label="推荐面试官" multiple :options="(profiles||[]).map(row=>({value:row.id,label:row.employeeName||row.name}))"/><template #footer><van-button type="primary" :loading="busy" @click="vm.submit">提交反馈</van-button></template></Dialog></template>
